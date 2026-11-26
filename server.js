@@ -1,7 +1,7 @@
 const express = require("express")
 const cors = require("cors")
 require("dotenv").config()
-const dbRun = require("./Config/dbConfig")
+const dbRun = require("./config/dbConfig")
 
 const PORT = process.env.PORT || 3000
 const app = express()

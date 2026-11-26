@@ -1,5 +1,5 @@
 const express = require("express")
-const { signUp } = require("../Controller/userController")
+const { signUp } = require("../controllers/userController")
 
 const userRouter = express.Router()
 

@@ -3,6 +3,7 @@ const signUp = async(req,res)=>{
 
     }catch(err){
      console.log("err",err)
+     
      res.status(500).json({response_code:500, message:"internal server error"})
     }
 }
