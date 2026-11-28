@@ -12,7 +12,14 @@ const PORT = process.env.PORT || 3000
 const app = express()
 app.use(cors())
 
+
+
 app.use(express.json())
+
+
+app.get("/",(req,res)=>{
+    res.send("Hello Welcome Server Health is Good")
+})
 app.use("/api/v1/user",userRouter)
 app.use("/api/v1/company",companyRouter)
 app.use("/api/v1/lead",leadsRouter)
