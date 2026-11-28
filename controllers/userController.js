@@ -4,8 +4,8 @@ const jwt = require("jsonwebtoken")
 
 const signUp = async (req, res) => {
     try {
-        const { name, email, password, phoneNumber } = req.body
-        if (!name || !email || !password || !phoneNumber) {
+        const { name, email, password, phoneNumber,role } = req.body
+        if (!name || !email || !password || !phoneNumber || !role) {
             return res.status(400).json({
                 response_code: 400,
                 message: "Required fields are missing"
@@ -26,7 +26,8 @@ const signUp = async (req, res) => {
             name: name,
             email: email,
             password: hashedPassword,
-            phoneNumber: phoneNumber
+            phoneNumber: phoneNumber,
+            role:role
         })
 
         await newUser.save()
@@ -49,7 +50,7 @@ const login = async (req, res) => {
         }
 
         const userData = await userModel.findOne({ email: email })
-        console.log("userData", userData)
+        
 
         if (!userData) {
             return res.status(401).json({ response_code: 401, message: "Invalid email or password" })

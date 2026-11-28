@@ -15,7 +15,7 @@ const createLead = async (req, res) => {
             });
         }
 
-        const { name, email, phone, company, assignedTo } = req.body;
+        const { name, email, phone, company, assignedTo ,status} = req.body;
 
 
         if (!name || !email || !phone) {
@@ -53,6 +53,7 @@ const createLead = async (req, res) => {
             name,
             email: email.trim().toLowerCase(),
             phone,
+            status,
             company: company || null,
             assignedTo: assignedTo || null
         });
@@ -79,11 +80,20 @@ const createLead = async (req, res) => {
 
 const getAllLeads = async (req, res) => {
     try {
-        const { page, limit, search } = req.query;
+        const {role,id} = req.user
+        const userId = id ;
+
+        const { page, limit, search,status } = req.query;
 
         const searchFilter = {
             isDeleted: false
         };
+        if(role ==="user"){
+            searchFilter.assignedTo = userId
+        }
+        if (status && status !== "All") {
+            searchFilter.status = status;
+        }
         if (search && search?.trim()) {
             searchFilter.$or = [
                 { name: { $regex: search, $options: "i" } },
@@ -272,8 +282,49 @@ const deleteLead = async (req, res) => {
     }
 };
 
+const getLeadAssignedUser = async (req, res) => {
+    try {
+        const { leadId } = req.params;
+
+        const lead = await leadsModel
+            .findOne({
+                _id: leadId,
+                isDeleted: false
+            })
+            .populate("assignedTo", "name email");
+
+        if (!lead) {
+            return res.status(404).json({
+                response_code: 404,
+                message: "Lead not found"
+            });
+        }
+
+        if (!lead.assignedTo) {
+            return res.status(404).json({
+                response_code: 404,
+                message: "No user assigned to this lead"
+            });
+        }
+
+        return res.status(200).json({
+            response_code: 200,
+            message: "Assigned user fetched successfully",
+            data: lead.assignedTo
+        });
+
+    } catch (error) {
+        console.log("Get Lead Assigned User Error:", error);
+
+        return res.status(500).json({
+            response_code: 500,
+            message: "Failed to fetch assigned user"
+        });
+    }
+};
 
 
 
-const leadsController = { createLead, getAllLeads, getLeadDetails, updateLead, deleteLead }
+
+const leadsController = { createLead, getAllLeads, getLeadDetails, updateLead, deleteLead,getLeadAssignedUser }
 module.exports = leadsController

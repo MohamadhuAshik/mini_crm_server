@@ -6,7 +6,7 @@ const auth = async (req, res, next) => {
     try {
 
         const authToken = req.headers.authorization;
-        console.log("auth" , authToken)
+       
         if (!authToken) {
             return res.status(401).json({
                 response_code: 401,
@@ -14,14 +14,14 @@ const auth = async (req, res, next) => {
             });
         }
         const token = authToken.split(" ")[1];
-        console.log("token" , token)
+       
         if (!token || !authToken.startsWith("Bearer ")) {
             return res.status(401).json({
                 response_code: 401,
                 message: "Invalid authorization format"
             });
         }
-        console.log("process.env.JWT_SECRET",process.env.JWT_SECRET)
+        
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET

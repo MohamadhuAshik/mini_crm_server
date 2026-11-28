@@ -17,13 +17,13 @@ const createCompany = async (req, res) => {
                 message: "Please provide all required fields"
             });
         }
-        const existingCompany = await companyModel.findOne({ companyName: companyName.trim() });
-        if (existingCompany) {
-            return res.status(409).json({
-                response_code: 409,
-                message: "Company already exists"
-            });
-        }
+        // const existingCompany = await companyModel.findOne({ companyName: companyName.trim() });
+        // if (existingCompany) {
+        //     return res.status(409).json({
+        //         response_code: 409,
+        //         message: "Company already exists"
+        //     });
+        // }
 
         const company = await companyModel({
             companyName,
@@ -54,7 +54,7 @@ const getCompanyDetails = async (req, res) => {
     try {
         const { companyId } = req.params;
 
-        console.log("companyId", companyId)
+      
         const companyData = await companyModel.aggregate([
             {
                 $match: {
@@ -113,7 +113,7 @@ const getCompanyDetails = async (req, res) => {
                 }
             }
         ]);
-        console.log("company", companyData)
+       
         if (!companyData.length) {
             return res.status(404).json({
                 response_code: 404,

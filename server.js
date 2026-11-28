@@ -5,6 +5,8 @@ const dbRun = require("./config/dbConfig")
 const userRouter = require("./routers/userRouter")
 const companyRouter = require("./routers/companyRouter")
 const leadsRouter = require("./routers/leadsRouter")
+const tasksRouter = require("./routers/tasksRouter")
+const dashboardRouter = require("./routers/dashoardRoutes")
 
 const PORT = process.env.PORT || 3000
 const app = express()
@@ -14,6 +16,8 @@ app.use(express.json())
 app.use("/api/v1/user",userRouter)
 app.use("/api/v1/company",companyRouter)
 app.use("/api/v1/lead",leadsRouter)
+app.use("/api/v1/task",tasksRouter)
+app.use("/api/v1/dashboard",dashboardRouter)
 
 dbRun()
 

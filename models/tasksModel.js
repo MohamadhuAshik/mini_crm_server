@@ -32,10 +32,21 @@ const taskSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["Pending", "In Progress", "Completed"],
+      enum: ["Pending", "In Progress", "Completed","Lost"],
       default: "Pending",
     },
-
+    isDeleted: {
+      type: Boolean,
+      default: false,
+    },
+     deletedAt: {
+      type: Date,
+      default: null,
+    },
+     deletedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users"
+    },
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Users",
