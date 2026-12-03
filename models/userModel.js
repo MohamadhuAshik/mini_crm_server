@@ -18,7 +18,7 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      required: [true, "Password is required"],
+      // required: [true, "Password is required"],
       // select: false,
     },
 
@@ -37,6 +37,21 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true
+    },
+
+    profileImage: {
+      type: String
+    },
+
+    authProvider: {
+      type: String,
+      default: "google"
+    }
   },
   { timestamps: true }
 );

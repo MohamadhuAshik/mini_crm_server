@@ -73,6 +73,30 @@ const login = async (req, res) => {
     }
 }
 
+const googleLogin = async (req, res) => {
+    try {
+        const userData = req.user;
+
+        const payload = {
+            id: userData._id,
+            email: userData.email,
+            role: userData.role
+        }
+        const token = await jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1d" })
+
+        return res.redirect(
+            `http://localhost:5173/google-success?token=${token}`
+        );
+
+    } catch (error) {
+        console.log(error);
+
+        return res.status(500).json({
+            message: "Google Login Failed"
+        });
+    }
+};
+
 const getProfile = async (req, res) => {
     try {
         const { id } = req.user
@@ -157,6 +181,6 @@ const getAllUsers = async (req, res) => {
     }
 }
 
-const userController = { signUp, login, getProfile, getAllUsers }
+const userController = { signUp, login, getProfile, getAllUsers,googleLogin }
 
 module.exports = userController
