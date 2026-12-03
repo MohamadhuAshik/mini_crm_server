@@ -1,6 +1,7 @@
 const userModel = require("../models/userModel")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
+require("dotenv").config()
 
 const signUp = async (req, res) => {
     try {
@@ -86,6 +87,7 @@ const googleLogin = async (req, res) => {
 
         return res.redirect(
             `${process.env.FRONTEND_URL}/google-success?token=${token}`
+            // `http://localhost:5173/google-success?token=${token}`
         );
 
     } catch (error) {
