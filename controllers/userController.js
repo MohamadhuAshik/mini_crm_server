@@ -85,7 +85,7 @@ const googleLogin = async (req, res) => {
         const token = await jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1d" })
 
         return res.redirect(
-            `http://localhost:5173/google-success?token=${token}`
+            `${process.env.FRONTEND_URL}/google-success?token=${token}`
         );
 
     } catch (error) {
